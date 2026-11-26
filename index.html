@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>My Portfolio | Obsidian Glass</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #080808;
+      --glass: rgba(255,255,255,0.055);
+      --border: rgba(255,255,255,0.12);
+      --text: #f5f5f5;
+      --muted: #929292;
+      --accent: #c9c9c9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 15% 15%, #303030 0%, transparent 38%),
+        radial-gradient(ellipse at 85% 65%, #202020 0%, transparent 40%),
+        #080808;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    nav {
+      width: min(1100px, 92%);
+      margin: auto;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(25,25,25,0.72);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 17px;
+    }
+
+    .logo span {
+      color: #999;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      font-size: 13px;
+      color: #bbb;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 80px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: var(--glass);
+      color: #c5c5c5;
+      font-size: 12px;
+      margin-bottom: 28px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #bcbcbc;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ddd;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(45px, 9vw, 88px);
+      line-height: 1.05;
+      letter-spacing: -4px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #858585;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 13px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 23px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .3s;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #eee;
+      color: #111;
+    }
+
+    .btn-secondary {
+      background: var(--glass);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      opacity: .85;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 90px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 5vw, 45px);
+      margin-bottom: 35px;
+      letter-spacing: -1px;
+    }
+
+    .glass-card {
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.09),
+        rgba(255,255,255,.025)
+      );
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      transition: .3s;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255,255,255,.3);
+      transform: translateY(-5px);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 20px;
+    }
+
+    .about-text {
+      color: #aaa;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .about-info {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      padding: 17px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 13px;
+    }
+
+    .info-item small {
+      color: #888;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .info-item strong {
+      font-size: 14px;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .skill-card .number {
+      color: #777;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    .skill-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .skill-card p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      min-height: 190px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card .tag {
+      display: inline-block;
+      font-size: 10px;
+      color: #bbb;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      margin-bottom: 9px;
+    }
+
+    .project-card p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+
+    .contact-card {
+      text-align: center;
+      padding: 55px 25px;
+    }
+
+    .contact-card p {
+      color: #999;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 28px 0;
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 700px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      nav {
+        padding: 13px 14px;
+      }
+
+      .logo {
+        font-size: 14px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .about-grid,
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .glass-card {
+        padding: 23px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nav-links {
+        gap: 8px;
+        font-size: 10px;
+      }
+
+      .logo {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">OBSIDIAN<span>.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content reveal">
+
+        <div class="status">
+          <span class="dot"></span>
+          PERSONAL PORTFOLIO
+        </div>
+
+        <h1>
+          Hello, I'm<br>
+          <span>Richard Mark C. Francisco.</span>
+        </h1>
+
+        <p>
+          A creative individual passionate about learning,
+          leadership, technology, and transforming ideas
+          into meaningful experiences.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work ↗
+          </a>
+
+          <a href="#about" class="btn btn-secondary">
+            About Me
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container reveal">
+
+        <p class="section-label">01 / Introduction</p>
+        <h2 class="section-title">About Me.</h2>
+
+        <div class="about-grid">
+
+          <div class="glass-card">
+            <p class="about-text">
+              I am a student with a passion for creativity,
+              self-development, and exploring new opportunities.
+              I enjoy expressing ideas through different forms
+              of art, technology, and collaboration.
+
+              <br><br>
+
+              I believe that every experience is an opportunity
+              to learn, improve, and create something meaningful.
+            </p>
+          </div>
+
+          <div class="about-info">
+            <div class="info-item">
+              <small>NAME</small>
+              <strong>Richard Francisco</strong>
+            </div>
+
+            <div class="info-item">
+              <small>EDUCATION</small>
+              <strong>Senior High School</strong>
+            </div>
+
+            <div class="info-item">
+              <small>FIELD</small>
+              <strong>STEM Student</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container reveal">
+
+        <p class="section-label">02 / Capabilities</p>
+        <h2 class="section-title">My Skills.</h2>
+
+        <div class="skills-grid">
+
+          <div class="glass-card skill-card">
+            <div class="number">01 — CREATIVE</div>
+            <h3>Dance & Arts</h3>
+            <p>
+              Creative expression, choreography,
+              and developing original concepts.
+            </p>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="number">02 — PERFORMANCE</div>
+            <h3>Acting</h3>
+            <p>
+              Character interpretation, emotional
+              expression, and realistic performance.
+            </p>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="number">03 — LEADERSHIP</div>
+            <h3>Leadership</h3>
+            <p>
+              Team collaboration, communication,
+              and organizing meaningful activities.
+            </p>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="number">04 — VISUAL</div>
+            <h3>Photography</h3>
+            <p>
+              Visual storytelling, composition,
+              and capturing meaningful moments.
+            </p>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="number">05 — TECHNOLOGY</div>
+            <h3>Web Design</h3>
+            <p>
+              Exploring website development,
+              digital creativity, and coding.
+            </p>
+          </div>
+
+          <div class="glass-card skill-card">
+            <div class="number">06 — PERSONAL</div>
+            <h3>Communication</h3>
+            <p>
+              Sharing ideas, working with others,
+              and expressing thoughts effectively.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container reveal">
+
+        <p class="section-label">03 / Selected Works</p>
+        <h2 class="section-title">My Projects.</h2>
+
+        <div class="projects-grid">
+
+          <div class="glass-card project-card">
+            <span class="tag">MICROSOFT EXCEL</span>
+            <h3>Financial Dashboard</h3>
+            <p>
+              Income Sheet, Expenses Sheet, and
+              Report Summary.
+            </p>
+          </div>
+
+          <div class="glass-card project-card">
+            <span class="tag">POWER POINT PRESENTATION</span>
+            <h3>Mini Presentation</h3>
+            <p>
+              Build Your Mini Presentation            
+            </p>
+          </div>
+
+          <div class="glass-card project-card">
+            <span class="tag">EXCEL INFOGRAPHIC</span>
+            <h3>Sales Infographic</h3>
+            <p>
+              Prepare data, create the graph, format the graph,
+              and chart inspiration 
+            </p>
+          </div>
+
+          <div class="glass-card project-card">
+            <span class="tag">EDIT IMAGE</span>
+            <h3>Design With Purpose</h3>
+            <p>
+              Social Media Announcement, Event Poster, Website 
+              Homepage, and Wireframe.               
+            </p>
+          </div>
+     
+          <div class="glass-card project-card">
+            <span class="tag">INFOGRAPHIC</span>
+            <h3>Create Canva Infographic</h3>
+            <p>
+              Any theme and topic for the infographic.                         
+            </p>
+          </div>
+          
+          <div class="glass-card project-card">
+            <span class="tag">ADVOCACY</span>
+            <h3>Video Advocacy</h3>
+            <p>
+              Create Your Own Social Advocacy 
+                             
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container reveal">
+
+        <div class="glass-card contact-card">
+          <p class="section-label">04 / Get In Touch</p>
+
+          <h2 class="section-title">
+            Let's Connect.
+          </h2>
+
+          <p>
+            Interested in collaboration or simply
+            want to connect? Feel free to reach out.
+          </p>
+
+          <a href="mailto: marcf4192@gmail.com"
+             class="btn btn-primary">
+            Contact Me ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Your Name. Crafted with creativity.
+    <br><br>
+    DESIGNED WITH OBSIDIAN GLASS.
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+  </html>
+  
